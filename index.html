@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LiliMath">
+<link rel="apple-touch-icon" href="icon.png">
+<title>LiliMath</title>
+<link rel="stylesheet" href="js-dos.css">
+<style>
+html,body{margin:0;height:100%;background:#0b1020;color:#e8ebf2;font:16px -apple-system,system-ui,sans-serif;overscroll-behavior:none}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#start h1{margin:0;font-size:32px}
+#start p{margin:0;max-width:340px;color:#9aa3b5;line-height:1.4}
+#go{font:600 20px inherit;font-family:inherit;padding:16px 40px;border:0;border-radius:14px;background:#2563eb;color:#fff}
+#dos{position:fixed;inset:0;display:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#dos.on{display:block}
+</style></head><body>
+<div id="start">
+ <h1>LiliMath</h1>
+ <p>Logiciels de maths pour le collège (DOS, 1999), lancés dans un émulateur. Premier chargement : environ 8 Mo.</p>
+ <button id="go">▶ Jouer</button>
+ <p style="font-size:13px">Astuce : tourne l’iPhone en mode paysage. Touche l’écran pour déplacer et cliquer la souris.</p>
+</div>
+<div id="dos"></div>
+<script src="js-dos.js"></script>
+<script>
+document.getElementById('go').onclick=function(){
+  document.getElementById('start').style.display='none';
+  var el=document.getElementById('dos');el.classList.add('on');
+  Dos(el,{url:'lilimath.jsdos',pathPrefix:'emulators/',autoStart:true,noCloud:true,lang:'fr',mouseCapture:false});
+};
+</script></body></html>
